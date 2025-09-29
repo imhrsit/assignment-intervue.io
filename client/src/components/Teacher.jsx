@@ -17,6 +17,7 @@ export default function Teacher() {
   const [students, setStudents] = useState([])
   const [error, setError] = useState('')
   const [history, setHistory] = useState([])
+  const [connected, setConnected] = useState(false)
 
   const timeLeft = useMemo(() => {
     if (!active || !endsAt) return 0
@@ -24,10 +25,28 @@ export default function Teacher() {
   }, [active, endsAt])
 
   useEffect(() => {
-    const s = io(SERVER_URL, { transports: ['websocket'] })
+    const s = io(SERVER_URL, { 
+      transports: ['polling', 'websocket'],
+      timeout: 20000,
+      forceNew: true,
+      reconnection: true,
+      reconnectionDelay: 1000,
+      reconnectionAttempts: 5,
+      maxReconnectionAttempts: 5
+    })
     setSocket(s)
     s.on('connect', () => {
+      console.log('Connected to server')
+      setConnected(true)
       s.emit('register', { role: 'teacher' })
+    })
+    s.on('disconnect', () => {
+      console.log('Disconnected from server')
+      setConnected(false)
+    })
+    s.on('connect_error', (error) => {
+      console.error('Connection error:', error)
+      setConnected(false)
     })
     s.on('pollStarted', ({ options, endsAt }) => {
       setActive(true)
@@ -101,6 +120,9 @@ export default function Teacher() {
           </div>
           <div className="row">
             <span className="badge">{active ? 'Active poll' : 'Idle'}</span>
+            <span className="badge" style={{ backgroundColor: connected ? '#10b981' : '#ef4444' }}>
+              {connected ? 'Connected' : 'Disconnected'}
+            </span>
             {active && <span className="badge">⏱ {timeLeft}s</span>}
           </div>
         </div>

@@ -30,7 +30,15 @@ export default function Student() {
 
   useEffect(() => {
     if (!name) return
-    const s = io(SERVER_URL, { transports: ['websocket'] })
+    const s = io(SERVER_URL, { 
+      transports: ['polling', 'websocket'],
+      timeout: 20000,
+      forceNew: true,
+      reconnection: true,
+      reconnectionDelay: 1000,
+      reconnectionAttempts: 5,
+      maxReconnectionAttempts: 5
+    })
     setSocket(s)
     s.on('connect', () => {
       s.emit('register', { role: 'student', name })

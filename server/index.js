@@ -31,8 +31,13 @@ app.get('/', (req, res) => {
 const io = new Server(server, {
   cors: {
     origin: allowedOrigins.includes('*') ? true : allowedOrigins,
-    methods: ['GET','POST']
-  }
+    methods: ['GET','POST'],
+    credentials: true
+  },
+  transports: ['polling', 'websocket'],
+  allowEIO3: true,
+  pingTimeout: 60000,
+  pingInterval: 25000
 });
 
 // ---- In-memory state ----
