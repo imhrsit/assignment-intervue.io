@@ -1,4 +1,4 @@
-# 📊 Intervue Live Polling System
+# 📊 Assignment - Intervue.io Live Polling System
 
 A real-time polling application where teachers can create polls and students can answer them, with live result updates for both parties.
 
@@ -7,14 +7,6 @@ A real-time polling application where teachers can create polls and students can
 This is a full-stack polling application built with React (frontend) and Express.js (backend), featuring real-time communication through Socket.io and MongoDB Atlas for data persistence.
 
 ---
-
-## 🌐 Live Demo
-
-- **Frontend (Netlify):** [Live App](https://mypollapp.netlify.app/)  
-- **Backend (Render):** [API Server](https://pollapp-zym2.onrender.com/)
-
----
-
 
 ## ✨ Features
 
@@ -57,11 +49,11 @@ If you want to run the app locally:
 
 ### 1. Clone repo
 ```bash
-git clone https://github.com/yourusername/intervue-live-poll.git
-cd intervue-live-poll
+git clone https://github.com/imhrsit/assignment-intervue.io.git
+cd assignment-intervue.io
 ```
 
-2. Start Backend
+### 2. Start Backend
 ```bash
 cd server
 npm install
@@ -69,7 +61,7 @@ npm start
 ```
 Runs on http://localhost:8080
 
-3. Start Frontend
+### 3. Start Frontend
 ```bash
 cd ../client
 npm install
@@ -88,15 +80,52 @@ Frontend runs on http://localhost:5173
 
 
 ## 📂 Project Structure
-```pgsql
-intervue-live-poll/
-├── client/        # React frontend (Netlify)
+```
+assignment-intervue.io/
+├── client/        # React frontend
 │   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── styles.css
 │   ├── public/
 │   ├── package.json
 │   └── vite.config.js
-├── server/        # Express + Socket.io backend (Render)
+├── server/        # Express + Socket.io backend
 │   ├── index.js
 │   └── package.json
 └── README.md
 ```
+
+## 🎨 UI/UX Features
+
+- **Modern Design:** Clean, contemporary interface with purple gradient theme
+- **Responsive Layout:** Works seamlessly on desktop and mobile devices
+- **Interactive Elements:** Smooth hover effects and transitions
+- **Role-based Selection:** Intuitive card-based role selection on landing page
+- **Real-time Updates:** Live polling results with animated progress bars
+- **Accessibility:** Keyboard navigation and screen reader support
+
+## 📝 Assignment Implementation
+
+This project fulfills all the requirements of the Intervue.io assignment:
+
+✅ **Core Features:**
+- Real-time polling system with Socket.io
+- Teacher can create polls with multiple options
+- Students can submit answers
+- Live result updates for both parties
+- Time limit functionality
+- Student management (remove students)
+
+✅ **Enhanced Features:**
+- Modern, responsive UI design
+- Real-time chat system
+- Poll history tracking
+- Smooth animations and transitions
+- Accessibility improvements
+- Clean code structure
+
+---
+
+**Created by Harsh Tiwari**
