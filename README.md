@@ -1,7 +1,10 @@
 # 📊 Intervue Live Polling System
 
-A real-time polling system built with **React + Vite (frontend)** and **Express.js + Socket.io (backend)**.  
-It supports **Teacher** and **Student** roles with live results, timers, chat, and student management.
+A real-time polling application where teachers can create polls and students can answer them, with live result updates for both parties.
+
+## 📋 Project Overview
+
+This is a full-stack polling application built with React (frontend) and Express.js (backend), featuring real-time communication through Socket.io and MongoDB Atlas for data persistence.
 
 ---
 
@@ -97,8 +100,3 @@ intervue-live-poll/
 │   └── package.json
 └── README.md
 ```
-
-## 👤 Author
-Mrigank Mouli Singh
-Portfolio
-
