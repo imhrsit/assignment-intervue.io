@@ -38,8 +38,40 @@ This is a full-stack polling application built with React (frontend) and Express
 - **Frontend:** React 18, Vite, React Router, Socket.io-client
 - **Backend:** Node.js, Express.js, Socket.io
 - **Deployment:**  
-  - Frontend → Netlify  
-  - Backend → Render
+  - Frontend → Vercel  
+  - Backend → Vercel
+
+---
+
+## 🚀 Deployment
+
+### Live URLs
+- **Frontend:** [https://your-frontend.vercel.app](https://your-frontend.vercel.app)
+- **Backend:** [https://your-backend.vercel.app](https://your-backend.vercel.app)
+
+### Deploy on Vercel
+
+1. **Install Vercel CLI:**
+   ```bash
+   npm install -g vercel
+   vercel login
+   ```
+
+2. **Deploy Backend:**
+   ```bash
+   cd server
+   vercel --prod
+   ```
+
+3. **Deploy Frontend:**
+   ```bash
+   cd client
+   # Update .env.production with your backend URL
+   vercel --prod
+   ```
+
+4. **Configure CORS:**
+   - Add your frontend URL to backend's `CORS_ORIGINS` environment variable in Vercel dashboard
 
 ---
 
