@@ -46,8 +46,8 @@ This is a full-stack polling application built with React (frontend) and Express
 ## 🚀 Deployment
 
 ### Live URLs
-- **Frontend:** [https://your-frontend.vercel.app](https://your-frontend.vercel.app)
-- **Backend:** [https://your-backend.vercel.app](https://your-backend.vercel.app)
+- **Frontend:** [https://assignment-intervue-frontend-7wlm5adls.vercel.app](https://assignment-intervue-frontend-7wlm5adls.vercel.app)
+- **Backend:** [https://assignment-intervue-backend-5f9ff3vzg.vercel.app](https://assignment-intervue-backend-5f9ff3vzg.vercel.app)
 
 ### Deploy on Vercel
 
